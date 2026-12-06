@@ -1,8 +1,7 @@
-public URL - https://alturir.great-site.net/
-final commit ID - 6502c97
-
-
-Limitations:
+URL: https://alturir.great-site.net/
+Commit: bc17963
+Test credentials: not required
+Known limitations:
 1. static architecture (no backend & database): Language (kz/ru/en) and dark/light theme settings are stored only in browser's localStorage and do not sync across different devices.
 2. No built-in contact form: Direct messaging is handled via external Telegram handle (@Altosha_02), not site form. Because InfinityFree free tier doesnt support outbound server mail and node.js runtimes.
 3. Free tier hosting cold start: InfinityFree may apply agressive caching on CSS/JS and apply 10MD per-file limit, requiring manual hard-refresh (via Ctrl+Shift+R).

@@ -1,16 +1,39 @@
-Exchange #6: Agentic code review & Testing (Gemini Hydrogen, 2026-12-06)
-Prompt:
-Can you write automated tests in code without installing any external packages or creating node_modules? I want to test that all 64 translation keys match across English, Russian, and Kazakh, all HTML data-i18n attributes exist in i18n.js, no personal info or bolt.new links remain, and language switching with invalid locale fallback works properly. Also do a final code review of the site folder for security, accessibility, requirements, and maintainability.
+---
+id: 6
+date: 2026-12-06
+tool: Google Gemini
+model: Gemini 3 Pro
+stage: review
+---
 
-Response:
-You can use Node.js's built-in node:test, node:assert, and node:vm modules in a new tests/site.test.js file with zero external dependencies. The test suite runs via node --test tests/site.test.js and executes five automated checks:
+## Prompt summary
+Perform an agentic code, security, and accessibility audit of the completed `src/` implementation and document accepted, modified, and rejected AI recommendations.
 
-TC-AUTO-01 verifies that en, ru, and kk contain the exact same 64 non-empty keys.
+## Exact prompt
+Conduct a comprehensive agentic code review of src/index.html, src/styles.css, src/i18n.js, and src/app.js checking security (XSS, external links, PII exposure), accessibility (ARIA labels, keyboard focus, semantic landmarks), and performance on InfinityFree hosting. List concrete improvement recommendations.
 
-TC-AUTO-02 scans index.html and confirms every data-i18n and data-i18n-aria attribute exists in all three dictionaries.
+## Complete response
+Identified 5 review findings:
+1. Add `rel="noopener noreferrer"` to external Telegram links (`target="_blank"`) to prevent reverse tabnabbing.
+2. Add `loading="lazy"` to all 9 gallery images to speed up initial above-the-fold rendering.
+3. Support closing the lightbox `<dialog>` via `Escape` key and backdrop click in addition to the close button.
+4. Add `aria-label` attributes on language switcher buttons, theme toggle, and lightbox close button.
+5. Load `Inter` and `JetBrains Mono` fonts from Google Fonts CDN for typographic polish.
 
-TC-AUTO-03 checks that required academic and project terms (KBTU, Lyceum #90, LiFePO4) appear in all languages.
+## Output used
+Documented the audit decisions in `docs/05_ai_review.md` and applied the approved hardening improvements directly to `src/index.html` and `src/app.js`.
 
-TC-AUTO-04 checks that no bolt.new links or phone numbers appear in source files and every target="_blank" link includes rel="noopener noreferrer".
+## Problems found
+- Recommendation #4 suggested hardcoded English `aria-label` strings, which breaks screen-reader localization when Kazakh or Russian is active.
+- Recommendation #5 (Google Fonts CDN) violated `NFR-01` (zero external runtime dependencies) and `NFR-04` (zero third-party tracking/requests).
 
-TC-AUTO-05 executes i18n.js and app.js in a sandboxed context to verify language detection, localStorage persistence, switching to Russian, and fallback to "en" when given an invalid code like "xx".
+## Changes made
+- **Accepted (3):** Added `rel="noopener noreferrer"`, `loading="lazy"`, and `Escape`/backdrop modal close handlers.
+- **Modified (1):** Implemented dynamic `data-i18n-aria` attributes in `src/index.html` and `src/app.js` so ARIA labels translate across `kk`, `ru`, and `en`.
+- **Rejected (1):** Rejected Google Fonts CDN to preserve offline independence and strict privacy compliance.
+
+## Verification sources
+- `docs/05_ai_review.md`
+- `src/index.html`
+- `src/app.js`
+- `src/i18n.js`
