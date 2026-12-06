@@ -1,15 +1,27 @@
-ID,Category,Requirement,Priority,Acceptance Criteria,Source/Verification
-FR-01,Functional,Display student profile (handle Alturir; KBTU Computer Hardware & Software; Lyceum #90),Must,Hero and Education sections render all profile fields accurately in all 3 languages,src/index.html; TC-01
-FR-02,Functional,Display 4 completed university subjects (Circuits; Computer Architecture; ODEs; Software Engineering),Must,Coursework grid renders 4 cards with localized titles and descriptions,src/index.html; TC-02
-FR-03,Functional,Display 3 engineering hardware projects (12V LiFePO4 backup; HV transformer study; SMPS repair) with tags,Must,Projects section renders 3 cards with localized descriptions and technology tags,src/index.html; TC-03
-FR-04,Functional,Display 9-photo hardware bench gallery with interactive full-screen lightbox modal,Should,3x3 grid renders 9 lazy-loaded photos; clicking opens dialog modal with caption and close controls,src/index.html; src/app.js; TC-04
-FR-05,Functional,Support instant trilingual UI switching (Kazakh kk; Russian ru; English en) without page reload,Must,Clicking language buttons updates all data-i18n; data-i18n-alt; data-i18n-aria attributes and html lang,src/i18n.js; src/app.js; TC-05
-FR-06,Functional,Persist selected language and light/dark theme preferences across browser sessions,Should,Reloading page restores saved lang and theme keys from localStorage,src/app.js; TC-06
-FR-07,Functional,Provide Telegram-only contact section (@alturir_dev) with one-click copy to clipboard and external link,Must,Copy button copies @alturir_dev with visual feedback; link opens t.me/alturir_dev safely,src/index.html; src/app.js; TC-07
-FR-08,Functional,Display privacy notice and MIT open-source license statement in footer,Must,Footer states zero tracking cookies/PII collection and MIT license in all 3 languages,src/index.html; LICENSES.md; TC-08
-NFR-01,Non-Functional,Zero external runtime dependencies (pure HTML5; CSS3; Vanilla JS; no frameworks or CDN scripts),Must,No external script/font/CSS requests; runs directly on static Apache hosting,src/; TC-AUTO-01
-NFR-02,Non-Functional,Responsive layout across mobile (360px) to desktop (1280px+) without horizontal overflow,Must,Single-column mobile layout and multi-column desktop grid with zero horizontal scrollbar,src/styles.css; TC-09
-NFR-03,Non-Functional,Keyboard accessibility and semantic HTML landmarks with ARIA labels,Should,Skip-link; focus-visible outlines; aria-pressed states; localized aria-label attributes work via keyboard,src/index.html; src/styles.css; TC-10
-NFR-04,Non-Functional,Security hardening against XSS; reverse tabnabbing; and PII exposure,Must,Uses textContent (no innerHTML); rel=noopener noreferrer on external links; no phone/email/address exposed,src/app.js; src/index.html; TC-11
-NFR-05,Non-Functional,Fast initial load with compressed assets (<10 MB InfinityFree file limit),Should,Total page weight lightweight; gallery images compressed and loaded with loading=lazy,src/assets/; TC-12
-NFR-06,Non-Functional,Automated test coverage for HTML structure; localization parity; and JS logic,Must,node:test suite verifies all required IDs; i18n key parity across kk/ru/en; and DOM behavior,tests/site.test.js; TC-AUTO-01..05
+id,type,parent,text,priority,iteration
+FR-01,FR,,Display student profile (Alturir; KBTU Computer Hardware & Software; Lyceum #90),high,1
+FR-02,FR,,Display 4 completed university subjects (Circuits; Computer Architecture; ODEs; Software Engineering),high,1
+FR-03,FR,,Display 3 engineering hardware projects (12V LiFePO4 backup; HV transformer study; SMPS repair) with tags,high,1
+FR-04,FR,,Support instant trilingual UI switching (Kazakh kk; Russian ru; English en) without page reload,high,1
+FR-05,FR,,Persist selected language and light/dark theme preferences in browser localStorage,medium,1
+FR-06,FR,,Provide Telegram-only contact section (@alturir_dev) with one-click copy to clipboard and external link,high,1
+FR-07,FR,,Display privacy notice and MIT open-source license statement in footer,medium,1
+FR-08,FR,,Display 9-photo hardware bench gallery with interactive full-screen lightbox modal,medium,2
+NFR-01,NFR,,Zero external runtime dependencies (pure HTML5; CSS3; Vanilla JS; no frameworks or CDN scripts),high,1
+NFR-02,NFR,,Responsive layout across mobile (360px) to desktop (1280px+) without horizontal overflow,high,1
+NFR-03,NFR,,Keyboard accessibility and semantic HTML landmarks with localized ARIA labels,medium,2
+NFR-04,NFR,,Security hardening against XSS (no innerHTML); reverse tabnabbing (noopener); and PII exposure,high,1
+NFR-05,NFR,,Fast initial load with compressed assets under the 10 MB InfinityFree per-file limit,medium,2
+NFR-06,NFR,,Automated test coverage using built-in node:test for HTML structure; i18n parity; and JS logic,high,2
+US-01,US,FR-04,As a visitor I want to switch the site language between Kazakh; Russian; and English so I can read in my preferred language,high,1
+AC-01,AC,US-01,"Given the portfolio page, When I click QAZ; RUS; or ENG, Then all visible text and html lang update immediately without reload",high,1
+US-02,US,FR-01,As a recruiter or faculty member I want to view Alturir's academic background at KBTU and Lyceum #90,high,1
+AC-02,AC,US-02,"Given the hero and education sections, When the page loads, Then Alturir; KBTU Computer Hardware & Software; and Lyceum #90 are displayed",high,1
+US-03,US,FR-03,As a technical visitor I want to inspect completed engineering projects and coursework cards,high,1
+AC-03,AC,US-03,"Given the coursework and projects sections, When I scroll through them, Then 4 coursework cards and 3 hardware project cards render with tags",high,1
+US-04,US,FR-05,As a returning visitor I want my chosen language and dark/light theme to be remembered across visits,medium,1
+AC-04,AC,US-04,"Given I select Kazakh and Dark theme, When I refresh the browser, Then the page reloads directly in Kazakh and Dark theme",medium,1
+US-05,US,FR-06,As a visitor I want to copy the Telegram handle @alturir_dev in one click or open Telegram directly,high,1
+AC-05,AC,US-05,"Given the contact section, When I click Copy Handle, Then @alturir_dev is copied to clipboard and button text confirms the copy",high,1
+US-06,US,FR-08,As a visitor I want to browse hardware bench photos in a gallery and open them full-screen in a lightbox,medium,2
+AC-06,AC,US-06,"Given the hardware gallery section, When I click any of the 9 thumbnails, Then a modal lightbox opens with the full image and localized caption",medium,2
