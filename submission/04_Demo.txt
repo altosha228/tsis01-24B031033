@@ -1,5 +1,5 @@
 URL: https://alturir.great-site.net/
-Commit: bc17963
+Commit: 7cc07fd
 Test credentials: not required
 Known limitations:
 1. static architecture (no backend & database): Language (kz/ru/en) and dark/light theme settings are stored only in browser's localStorage and do not sync across different devices.

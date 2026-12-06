@@ -1,260 +1,309 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Alturir — Computer Hardware & Software student at KBTU. Electronics, power systems, and software engineering.">
-  <meta name="color-scheme" content="light dark">
-  <title>Alturir — Portfolio</title>
-  <script>
-    (function () {
-      var stored = null;
-      try { stored = localStorage.getItem("theme"); } catch (e) {}
-      var dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-    })();
-  </script>
-  <link rel="stylesheet" href="styles.css?v=3">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Portfolio of Alturir — Computer Hardware & Software student at KBTU. Electronics, power systems, and software engineering.">
+    <meta name="color-scheme" content="light dark">
+    <title>Alturir — Portfolio</title>
+    <script>
+        (function () {
+            var stored = null;
+            try { stored = localStorage.getItem("theme"); } catch (e) { }
+            var dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
+
 <body>
-  <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
+    <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#about" class="brand" aria-label="Alturir">
-        <svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-          <rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-width="2"/>
-          <path d="M12 28 L20 11 L28 28 M15.5 22.5 H24.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="brand-name">Alturir</span>
-      </a>
-      <nav class="site-nav" data-i18n-aria="a11y.sections" aria-label="Sections">
-        <a href="#about" data-i18n="nav.about">About</a>
-        <a href="#education" data-i18n="nav.education">Education</a>
-        <a href="#coursework" data-i18n="nav.coursework">Coursework</a>
-        <a href="#projects" data-i18n="nav.projects">Projects</a>
-        <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
-        <a href="#plans" data-i18n="nav.plans">Plans</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
-      </nav>
-      <div class="header-controls">
-        <div class="lang-switch" role="group" data-i18n-aria="a11y.lang" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="kk" data-i18n="lang.kk" aria-pressed="false">ҚАЗ</button>
-          <button type="button" class="lang-btn" data-lang="ru" data-i18n="lang.ru" aria-pressed="false">РУС</button>
-          <button type="button" class="lang-btn" data-lang="en" data-i18n="lang.en" aria-pressed="true">ENG</button>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#about" class="brand" aria-label="Alturir">
+                <svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                    <rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="currentColor"
+                        stroke-width="2" />
+                    <path d="M12 28 L20 11 L28 28 M15.5 22.5 H24.5" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="brand-name">Alturir</span>
+            </a>
+            <nav class="site-nav" data-i18n-aria="a11y.sections" aria-label="Sections">
+                <a href="#about" data-i18n="nav.about">About</a>
+                <a href="#education" data-i18n="nav.education">Education</a>
+                <a href="#coursework" data-i18n="nav.coursework">Coursework</a>
+                <a href="#projects" data-i18n="nav.projects">Projects</a>
+                <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+                <a href="#plans" data-i18n="nav.plans">Plans</a>
+                <a href="#contact" data-i18n="nav.contact">Contact</a>
+            </nav>
+            <div class="header-controls">
+                <div class="lang-switch" role="group" data-i18n-aria="a11y.lang" aria-label="Language">
+                    <button type="button" class="lang-btn" data-lang="kk" data-i18n="lang.kk"
+                        aria-pressed="false">ҚАЗ</button>
+                    <button type="button" class="lang-btn" data-lang="ru" data-i18n="lang.ru"
+                        aria-pressed="false">РУС</button>
+                    <button type="button" class="lang-btn" data-lang="en" data-i18n="lang.en"
+                        aria-pressed="true">ENG</button>
+                </div>
+                <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="a11y.theme"
+                    aria-label="Toggle color theme" aria-pressed="false">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4.5" />
+                        <path
+                            d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+                    </svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+                    </svg>
+                </button>
+            </div>
         </div>
-        <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="a11y.theme" aria-label="Toggle color theme" aria-pressed="false">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.5"/>
-            <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
-          </svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="main" class="container">
+    <main id="main" class="container">
 
-    <!-- About / Hero -->
-    <section id="about" class="hero" aria-labelledby="hero-name">
-      <div class="hero-avatar" aria-hidden="true">
-        <svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-hidden="true">
-          <rect x="2" y="2" width="84" height="84" rx="20" class="avatar-bg"/>
-          <path d="M26 60 L44 24 L62 60 M32.5 48 H55.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <h1 id="hero-name" class="hero-name" data-i18n="hero.name">Alturir</h1>
-      <p class="hero-subtitle" data-i18n="hero.subtitle">Computer Hardware &amp; Software Student at KBTU • Electronics &amp; Systems Enthusiast</p>
-      <p class="hero-bio" data-i18n="hero.bio">I am a student engineer bridging low-level hardware engineering, power electronics, and software development. From schematic capture and battery-management circuits to systems programming, I care about how computing works end to end — from electrons to code.</p>
-      <div class="hero-links">
-        <a class="btn btn-ghost" href="#projects" data-i18n="hero.viewProjects">View projects</a>
-        <a class="btn btn-ghost" href="#contact" data-i18n="hero.contact">Contact</a>
-      </div>
-    </section>
+        <!-- About / Hero -->
+        <section id="about" class="hero" aria-labelledby="hero-name">
+            <div class="hero-avatar" aria-hidden="true">
+                <svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-hidden="true">
+                    <rect x="2" y="2" width="84" height="84" rx="20" class="avatar-bg" />
+                    <path d="M26 60 L44 24 L62 60 M32.5 48 H55.5" fill="none" stroke="currentColor" stroke-width="5"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h1 id="hero-name" class="hero-name" data-i18n="hero.name">Alturir</h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">Computer Hardware &amp; Software Student at KBTU •
+                Electronics &amp; Systems Enthusiast</p>
+            <p class="hero-bio" data-i18n="hero.bio">I am a student engineer bridging low-level hardware engineering,
+                power electronics, and software development. From schematic capture and battery-management circuits to
+                systems programming, I care about how computing works end to end — from electrons to code.</p>
+            <div class="hero-links">
+                <a class="btn btn-ghost" href="#projects" data-i18n="hero.viewProjects">View projects</a>
+                <a class="btn btn-ghost" href="#contact" data-i18n="hero.contact">Contact</a>
+            </div>
+        </section>
 
-    <!-- Education -->
-    <section id="education" aria-labelledby="edu-title">
-      <h2 id="edu-title" class="section-title" data-i18n="edu.title">Education</h2>
-      <ol class="timeline">
-        <li class="timeline-item">
-          <span class="timeline-dot" aria-hidden="true"></span>
-          <div class="timeline-body">
-            <h3 data-i18n="edu.kbtu.school">Kazakh-British Technical University (KBTU)</h3>
-            <p data-i18n="edu.kbtu.degree">B.Sc. in Computer Hardware &amp; Software</p>
-            <span class="badge badge-current" data-i18n="edu.kbtu.status">Current</span>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <span class="timeline-dot" aria-hidden="true"></span>
-          <div class="timeline-body">
-            <h3 data-i18n="edu.lyceum.school">Lyceum #90</h3>
-            <p data-i18n="edu.lyceum.degree">Secondary Education</p>
-            <span class="badge badge-muted" data-i18n="edu.lyceum.status">Graduated</span>
-          </div>
-        </li>
-      </ol>
-    </section>
+        <!-- Education -->
+        <section id="education" aria-labelledby="edu-title">
+            <h2 id="edu-title" class="section-title" data-i18n="edu.title">Education</h2>
+            <ol class="timeline">
+                <li class="timeline-item">
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <div class="timeline-body">
+                        <h3 data-i18n="edu.kbtu.school">Kazakh-British Technical University (KBTU)</h3>
+                        <p data-i18n="edu.kbtu.degree">B.Sc. in Computer Hardware &amp; Software</p>
+                        <span class="badge badge-current" data-i18n="edu.kbtu.status">Current</span>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <div class="timeline-body">
+                        <h3 data-i18n="edu.lyceum.school">Lyceum #90</h3>
+                        <p data-i18n="edu.lyceum.degree">Secondary Education</p>
+                        <span class="badge badge-muted" data-i18n="edu.lyceum.status">Graduated</span>
+                    </div>
+                </li>
+            </ol>
+        </section>
 
-    <!-- Coursework -->
-    <section id="coursework" aria-labelledby="cw-title">
-      <h2 id="cw-title" class="section-title" data-i18n="cw.title">Completed Subjects</h2>
-      <div class="course-grid">
-        <article class="course-card">
-          <h3 data-i18n="cw.circuits.title">Electrical Circuit Analysis</h3>
-          <p data-i18n="cw.circuits.desc">Kirchhoff's laws, nodal/mesh analysis, RC/RL transients, AC phasors.</p>
-        </article>
-        <article class="course-card">
-          <h3 data-i18n="cw.arch.title">Computer Architecture</h3>
-          <p data-i18n="cw.arch.desc">RISC/CISC, pipelining, branch prediction, memory hierarchy.</p>
-        </article>
-        <article class="course-card">
-          <h3 data-i18n="cw.ode.title">Ordinary Differential Equations</h3>
-          <p data-i18n="cw.ode.desc">Analytical &amp; numerical methods: Euler, Runge-Kutta, Laplace transforms.</p>
-        </article>
-        <article class="course-card">
-          <h3 data-i18n="cw.se.title">Software Engineering</h3>
-          <p data-i18n="cw.se.desc">Requirements traceability, UML modeling, unit &amp; mutation testing, AI-assisted workflows.</p>
-        </article>
-      </div>
-    </section>
+        <!-- Coursework -->
+        <section id="coursework" aria-labelledby="cw-title">
+            <h2 id="cw-title" class="section-title" data-i18n="cw.title">Completed Subjects</h2>
+            <div class="course-grid">
+                <article class="course-card">
+                    <h3 data-i18n="cw.circuits.title">Electrical Circuit Analysis</h3>
+                    <p data-i18n="cw.circuits.desc">Kirchhoff's laws, nodal/mesh analysis, RC/RL transients, AC phasors.
+                    </p>
+                </article>
+                <article class="course-card">
+                    <h3 data-i18n="cw.arch.title">Computer Architecture</h3>
+                    <p data-i18n="cw.arch.desc">RISC/CISC, pipelining, branch prediction, memory hierarchy.</p>
+                </article>
+                <article class="course-card">
+                    <h3 data-i18n="cw.ode.title">Ordinary Differential Equations</h3>
+                    <p data-i18n="cw.ode.desc">Analytical &amp; numerical methods: Euler, Runge-Kutta, Laplace
+                        transforms.</p>
+                </article>
+                <article class="course-card">
+                    <h3 data-i18n="cw.se.title">Software Engineering</h3>
+                    <p data-i18n="cw.se.desc">Requirements traceability, UML modeling, unit &amp; mutation testing,
+                        AI-assisted workflows.</p>
+                </article>
+            </div>
+        </section>
 
-    <!-- Projects -->
-    <section id="projects" aria-labelledby="proj-title">
-      <h2 id="proj-title" class="section-title" data-i18n="proj.title">Engineering Projects</h2>
-      <div class="project-list">
-        <article class="project-card">
-          <h3 data-i18n="proj.lifepo4.title">12V LiFePO4 Backup Power System</h3>
-          <p data-i18n="proj.lifepo4.desc">Designed and assembled a 4S LiFePO4 battery pack with BMS protection, heavy-gauge copper wiring, fusing, and pure-sine inverter integration for uninterrupted workstation power.</p>
-          <ul class="tags" data-i18n-aria="a11y.tags" aria-label="Technologies">
-            <li class="tag" data-i18n="proj.lifepo4.tag1">4S battery pack</li>
-            <li class="tag" data-i18n="proj.lifepo4.tag2">BMS protection</li>
-            <li class="tag" data-i18n="proj.lifepo4.tag3">Pure-sine inverter</li>
-          </ul>
-        </article>
-        <article class="project-card">
-          <h3 data-i18n="proj.hv.title">Custom High-Voltage Transformer &amp; Pulse Generator Study</h3>
-          <p data-i18n="proj.hv.desc">Wound multi-layer secondary coils with Mylar insulation to study step-up transformer physics, dielectric isolation, and pulse generation on a test bench (educational hardware study).</p>
-          <ul class="tags" data-i18n-aria="a11y.tags" aria-label="Technologies">
-            <li class="tag" data-i18n="proj.hv.tag1">Coil winding</li>
-            <li class="tag" data-i18n="proj.hv.tag2">Dielectric isolation</li>
-            <li class="tag" data-i18n="proj.hv.tag3">Bench measurement</li>
-          </ul>
-        </article>
-        <article class="project-card">
-          <h3 data-i18n="proj.smps.title">Consumer Electronics &amp; SMPS Diagnostics</h3>
-          <p data-i18n="proj.smps.desc">Fault-tracing, schematic reverse-engineering, and component-level repair of switch-mode power supplies, laptop charging circuits, and audio peripherals.</p>
-          <ul class="tags" data-i18n-aria="a11y.tags" aria-label="Technologies">
-            <li class="tag" data-i18n="proj.smps.tag1">Fault tracing</li>
-            <li class="tag" data-i18n="proj.smps.tag2">Schematic analysis</li>
-            <li class="tag" data-i18n="proj.smps.tag3">Component-level repair</li>
-          </ul>
-        </article>
-      </div>
-    </section>
+        <!-- Projects -->
+        <section id="projects" aria-labelledby="proj-title">
+            <h2 id="proj-title" class="section-title" data-i18n="proj.title">Engineering Projects</h2>
+            <div class="project-list">
+                <article class="project-card">
+                    <h3 data-i18n="proj.lifepo4.title">12V LiFePO4 Backup Power System</h3>
+                    <p data-i18n="proj.lifepo4.desc">Designed and assembled a 4S LiFePO4 battery pack with BMS
+                        protection, heavy-gauge copper wiring, fusing, and pure-sine inverter integration for
+                        uninterrupted workstation power.</p>
+                    <ul class="tags" data-i18n-aria="a11y.tags" aria-label="Technologies">
+                        <li class="tag" data-i18n="proj.lifepo4.tag1">4S battery pack</li>
+                        <li class="tag" data-i18n="proj.lifepo4.tag2">BMS protection</li>
+                        <li class="tag" data-i18n="proj.lifepo4.tag3">Pure-sine inverter</li>
+                    </ul>
+                </article>
+                <article class="project-card">
+                    <h3 data-i18n="proj.hv.title">Custom High-Voltage Transformer &amp; Pulse Generator Study</h3>
+                    <p data-i18n="proj.hv.desc">Wound multi-layer secondary coils with Mylar insulation to study step-up
+                        transformer physics, dielectric isolation, and pulse generation on a test bench (educational
+                        hardware study).</p>
+                    <ul class="tags" data-i18n-aria="a11y.tags" aria-label="Technologies">
+                        <li class="tag" data-i18n="proj.hv.tag1">Coil winding</li>
+                        <li class="tag" data-i18n="proj.hv.tag2">Dielectric isolation</li>
+                        <li class="tag" data-i18n="proj.hv.tag3">Bench measurement</li>
+                    </ul>
+                </article>
+                <article class="project-card">
+                    <h3 data-i18n="proj.smps.title">Consumer Electronics &amp; SMPS Diagnostics</h3>
+                    <p data-i18n="proj.smps.desc">Fault-tracing, schematic reverse-engineering, and component-level
+                        repair of switch-mode power supplies, laptop charging circuits, and audio peripherals.</p>
+                    <ul class="tags" data-i18n-aria="a11y.tags" aria-label="Technologies">
+                        <li class="tag" data-i18n="proj.smps.tag1">Fault tracing</li>
+                        <li class="tag" data-i18n="proj.smps.tag2">Schematic analysis</li>
+                        <li class="tag" data-i18n="proj.smps.tag3">Component-level repair</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
 
-    <!-- Gallery -->
-    <section id="gallery" aria-labelledby="gallery-title">
-      <h2 id="gallery-title" class="section-title" data-i18n="gallery_title">Hardware Gallery</h2>
-      <p class="contact-intro" data-i18n="gallery_lead">Real bench photos: power supply reverse-engineering, high-voltage builds, and component-level repairs.</p>
-      <div class="gallery-grid">
-        <figure class="gallery-item">
-          <img src="assets/asus-psu-schematic.jpg" alt="Hand-drawn schematic reverse-engineered from an Asus laptop power supply" data-i18n-alt="gal1_alt" loading="lazy" />
-          <figcaption data-i18n="gal1_cap">Asus laptop PSU schematic reverse-engineering</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="assets/smps-pinout.jpg" alt="SMPS PCB trace analysis showing feedback, ground, and gate drive pins" data-i18n-alt="gal2_alt" loading="lazy" />
-          <figcaption data-i18n="gal2_cap">SMPS controller pinout &amp; PCB tracing</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="assets/hv-prototype.jpg" alt="High-voltage step-up transformer and multiplier breadboard prototype" data-i18n-alt="gal3_alt" loading="lazy" />
-          <figcaption data-i18n="gal3_cap">High-voltage pulse generator prototype</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="assets/hv-cased.jpg" alt="Compact high-voltage pulse generator assembled inside custom enclosure" data-i18n-alt="gal4_alt" loading="lazy" />
-          <figcaption data-i18n="gal4_cap">High-voltage build assembled in enclosure</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="assets/lipo-cell-swap.jpg" alt="Replacing a degraded cellphone battery cell while keeping the original BMS board" data-i18n-alt="gal5_alt" loading="lazy" />
-          <figcaption data-i18n="gal5_cap">Li-Po cell replacement with original BMS</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="assets/battery-kickstart.jpg" alt="Probing and jump-starting a deeply discharged cellphone battery pack" data-i18n-alt="gal6_alt" loading="lazy" />
-          <figcaption data-i18n="gal6_cap">Deep-discharged Li-Po battery recovery</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="assets/pantech-repair.jpg" alt="Disassembled vintage Pantech slider phone during board-level repair" data-i18n-alt="gal7_alt" loading="lazy" />
-          <figcaption data-i18n="gal7_cap">Vintage Pantech phone hardware repair</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="assets/benq-display-fix.jpg" alt="Repaired BenQ LCD monitor powered on and displaying signal check" data-i18n-alt="gal8_alt" loading="lazy" />
-          <figcaption data-i18n="gal8_cap">BenQ monitor power &amp; backlight repair</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="assets/dremel-cutting.jpg" alt="Cutting metal enclosure parts using a Dremel rotary tool with safety gear" data-i18n-alt="gal9_alt" loading="lazy" />
-          <figcaption data-i18n="gal9_cap">Metal fabrication with Dremel rotary tool</figcaption>
-        </figure>
-      </div>
-    </section>
+        <!-- Gallery -->
+        <section id="gallery" aria-labelledby="gallery-title">
+            <h2 id="gallery-title" class="section-title" data-i18n="gallery_title">Hardware Gallery</h2>
+            <p class="contact-intro" data-i18n="gallery_lead">Real bench photos: power supply reverse-engineering,
+                high-voltage builds, and component-level repairs.</p>
+            <div class="gallery-grid">
+                <figure class="gallery-item">
+                    <img src="assets/asus-psu-schematic.jpg"
+                        alt="Hand-drawn schematic reverse-engineered from an Asus laptop power supply"
+                        data-i18n-alt="gal1_alt" loading="lazy" />
+                    <figcaption data-i18n="gal1_cap">Asus laptop PSU schematic reverse-engineering</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="assets/smps-pinout.jpg"
+                        alt="SMPS PCB trace analysis showing feedback, ground, and gate drive pins"
+                        data-i18n-alt="gal2_alt" loading="lazy" />
+                    <figcaption data-i18n="gal2_cap">SMPS controller pinout &amp; PCB tracing</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="assets/hv-prototype.jpg"
+                        alt="High-voltage step-up transformer and multiplier breadboard prototype"
+                        data-i18n-alt="gal3_alt" loading="lazy" />
+                    <figcaption data-i18n="gal3_cap">High-voltage pulse generator prototype</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="assets/hv-cased.jpg"
+                        alt="Compact high-voltage pulse generator assembled inside custom enclosure"
+                        data-i18n-alt="gal4_alt" loading="lazy" />
+                    <figcaption data-i18n="gal4_cap">High-voltage build assembled in enclosure</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="assets/lipo-cell-swap.jpg"
+                        alt="Replacing a degraded cellphone battery cell while keeping the original BMS board"
+                        data-i18n-alt="gal5_alt" loading="lazy" />
+                    <figcaption data-i18n="gal5_cap">Li-Po cell replacement with original BMS</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="assets/battery-kickstart.jpg"
+                        alt="Probing and jump-starting a deeply discharged cellphone battery pack"
+                        data-i18n-alt="gal6_alt" loading="lazy" />
+                    <figcaption data-i18n="gal6_cap">Deep-discharged Li-Po battery recovery</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="assets/pantech-repair.jpg"
+                        alt="Disassembled vintage Pantech slider phone during board-level repair"
+                        data-i18n-alt="gal7_alt" loading="lazy" />
+                    <figcaption data-i18n="gal7_cap">Vintage Pantech phone hardware repair</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="assets/benq-display-fix.jpg"
+                        alt="Repaired BenQ LCD monitor powered on and displaying signal check" data-i18n-alt="gal8_alt"
+                        loading="lazy" />
+                    <figcaption data-i18n="gal8_cap">BenQ monitor power &amp; backlight repair</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="assets/dremel-cutting.jpg"
+                        alt="Cutting metal enclosure parts using a Dremel rotary tool with safety gear"
+                        data-i18n-alt="gal9_alt" loading="lazy" />
+                    <figcaption data-i18n="gal9_cap">Metal fabrication with Dremel rotary tool</figcaption>
+                </figure>
+            </div>
+        </section>
 
-    <!-- Hobbies & Plans -->
-    <section id="plans" aria-labelledby="plans-title">
-      <h2 class="section-title" id="plans-title" data-i18n="plans.title">Hobbies &amp; Future Plans</h2>
-      <div class="plans-grid">
-        <div class="plan-block">
-          <h3 data-i18n="plans.hobbies.title">Extracurricular &amp; Hobbies</h3>
-          <ul class="plan-list">
-            <li data-i18n="plans.hobbies.item1">Component-level hardware repair</li>
-            <li data-i18n="plans.hobbies.item2">Bodyweight strength training (calisthenics)</li>
-            <li data-i18n="plans.hobbies.item3">Systems programming</li>
-          </ul>
+        <!-- Hobbies & Plans -->
+        <section id="plans" aria-labelledby="plans-title">
+            <h2 class="section-title" id="plans-title" data-i18n="plans.title">Hobbies &amp; Future Plans</h2>
+            <div class="plans-grid">
+                <div class="plan-block">
+                    <h3 data-i18n="plans.hobbies.title">Extracurricular &amp; Hobbies</h3>
+                    <ul class="plan-list">
+                        <li data-i18n="plans.hobbies.item1">Component-level hardware repair</li>
+                        <li data-i18n="plans.hobbies.item2">Bodyweight strength training (calisthenics)</li>
+                        <li data-i18n="plans.hobbies.item3">Systems programming</li>
+                    </ul>
+                </div>
+                <div class="plan-block">
+                    <h3 data-i18n="plans.future.title">Future Plans</h3>
+                    <ul class="plan-list">
+                        <li data-i18n="plans.future.item1">Specializing in embedded systems</li>
+                        <li data-i18n="plans.future.item2">Reliable power electronics</li>
+                        <li data-i18n="plans.future.item3">Hardware-software co-design</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title" class="section-title" data-i18n="contact.title">Contact</h2>
+            <p class="contact-intro" data-i18n="contact.intro">The fastest way to reach me is Telegram. Concise,
+                specific messages get the quickest reply.</p>
+            <div class="contact-card">
+                <div class="contact-row">
+                    <span class="contact-label" data-i18n="contact.label">Telegram handle</span>
+                    <code class="contact-handle" id="tg-handle">@alturir_dev</code>
+                </div>
+                <div class="contact-actions">
+                    <button type="button" class="btn btn-solid" id="copy-handle" data-clipboard="@alturir_dev">
+                        <span data-i18n="contact.copy">Copy Handle</span>
+                    </button>
+                    <a class="btn btn-ghost" href="https://t.me/alturir_dev" target="_blank" rel="noopener noreferrer"
+                        data-i18n="contact.open">Open Telegram</a>
+                </div>
+            </div>
+        </section>
+
+        <dialog id="lightbox" class="lightbox" aria-label="Image preview">
+            <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close">×</button>
+            <img id="lightbox-img" src="" alt="" />
+            <p id="lightbox-cap"></p>
+        </dialog>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-privacy" data-i18n="footer.privacy">Privacy Statement: this site collects no personal
+                identifiers and uses no tracking cookies. Your theme and language preferences are stored only in your
+                browser's local storage.</p>
+            <p class="footer-license" data-i18n="footer.license">© 2026 Alturir. Source released under the MIT License.
+            </p>
         </div>
-        <div class="plan-block">
-          <h3 data-i18n="plans.future.title">Future Plans</h3>
-          <ul class="plan-list">
-            <li data-i18n="plans.future.item1">Specializing in embedded systems</li>
-            <li data-i18n="plans.future.item2">Reliable power electronics</li>
-            <li data-i18n="plans.future.item3">Hardware-software co-design</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    </footer>
 
-    <!-- Contact -->
-    <section id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="section-title" data-i18n="contact.title">Contact</h2>
-      <p class="contact-intro" data-i18n="contact.intro">The fastest way to reach me is Telegram. Concise, specific messages get the quickest reply.</p>
-      <div class="contact-card">
-        <div class="contact-row">
-          <span class="contact-label" data-i18n="contact.label">Telegram handle</span>
-          <code class="contact-handle" id="tg-handle">@alturir_dev</code>
-        </div>
-        <div class="contact-actions">
-          <button type="button" class="btn btn-solid" id="copy-handle" data-clipboard="@alturir_dev">
-            <span data-i18n="contact.copy">Copy Handle</span>
-          </button>
-          <a class="btn btn-ghost" href="https://t.me/alturir_dev" target="_blank" rel="noopener noreferrer" data-i18n="contact.open">Open Telegram</a>
-        </div>
-      </div>
-    </section>
-
-    <dialog id="lightbox" class="lightbox" aria-label="Image preview">
-      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close">×</button>
-      <img id="lightbox-img" src="" alt="" />
-      <p id="lightbox-cap"></p>
-    </dialog>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p class="footer-privacy" data-i18n="footer.privacy">Privacy Statement: this site collects no personal identifiers and uses no tracking cookies. Your theme and language preferences are stored only in your browser's local storage.</p>
-      <p class="footer-license" data-i18n="footer.license">© 2026 Alturir. Source released under the MIT License.</p>
-    </div>
-  </footer>
-
-  <script src="i18n.js"></script>
-  <script src="app.js"></script>
+    <script src="i18n.js?v=3"></script>
+    <script src="app.js?v=3"></script>
 </body>
+
 </html>
