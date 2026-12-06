@@ -1,5 +1,5 @@
-public URL - https://alturir.great-site.net/#contact
-final commit ID - 9bac91c
+public URL - https://alturir.great-site.net/
+final commit ID - 338af12
 
 
 Limitations:

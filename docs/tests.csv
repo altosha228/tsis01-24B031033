@@ -1,0 +1,18 @@
+Test ID,Type,Requirement,Test Scenario,Expected Result,Status
+TC-AUTO-01,Automated,NFR-01,Verify required static files exist and contain zero external CDN links or frameworks,All core files exist in src/ with relative paths and zero third-party URLs,Pass
+TC-AUTO-02,Automated,FR-05; NFR-06,Verify window.I18N dictionary parity across kk; ru; and en locales,All three language objects contain identical non-empty translation keys,Pass
+TC-AUTO-03,Automated,FR-01..FR-08,Verify every data-i18n; data-i18n-alt; and data-i18n-aria attribute in HTML maps to valid dictionary keys,Zero missing or undefined translation keys in index.html,Pass
+TC-AUTO-04,Automated,FR-05; FR-06,Simulate DOM language switching and localStorage persistence in Node test runner,Switching to kk/ru/en updates documentElement.lang; textContent; and localStorage,Pass
+TC-AUTO-05,Automated,NFR-04,Static security scan for unsafe innerHTML usage and missing rel=noopener noreferrer,Zero innerHTML sinks in app.js and all target=_blank links include rel=noopener noreferrer,Pass
+TC-01,Manual,FR-01,Inspect Hero and Education sections on desktop and mobile,Alturir; KBTU Computer Hardware & Software; and Lyceum #90 display accurately,Pass
+TC-02,Manual,FR-02,Inspect Completed Subjects section across all 3 languages,All 4 courses render in a 2-column desktop / 1-column mobile grid with translated text,Pass
+TC-03,Manual,FR-03,Inspect Engineering Projects section and technology tags,All 3 hardware projects and tags display cleanly in light and dark themes,Pass
+TC-04,Manual,FR-04,Click each of the 9 gallery cards and test lightbox open/close controls,Modal displays full image and translated caption; closes via X button; backdrop click; or Esc,Pass
+TC-05,Manual,FR-05,Click QAZ; RUS; and ENG buttons rapidly and inspect all sections,All headings; buttons; image alts; and ARIA labels update immediately without reload,Pass
+TC-06,Manual,FR-06,Select Kazakh language and Dark theme then hard-refresh browser,Page loads directly in Kazakh and Dark theme from localStorage without flash,Pass
+TC-07,Manual,FR-07,Click Copy Handle and Open Telegram buttons,Clipboard receives @alturir_dev; label changes to Copied! for 1.6s; link opens Telegram,Pass
+TC-08,Manual,FR-08,Verify Privacy Statement and MIT License notice in footer,Footer text matches privacy policy and updates when switching languages,Pass
+TC-09,Manual,NFR-02,Test responsive layout at 360px; 768px; and 1280px viewports,Zero horizontal scroll; navigation wraps cleanly; gallery switches between 1 and 3 columns,Pass
+TC-10,Manual,NFR-03,Navigate entire page using Tab; Shift+Tab; Enter; and Space keys,Skip-link appears on focus; all controls reachable and operable via keyboard,Pass
+TC-11,Manual,NFR-04,Audit rendered DOM and source code for personal data leaks,No phone numbers; home address; or personal email present anywhere in repository,Pass
+TC-12,Manual,NFR-05,Verify live deployment on https://alturir.great-site.net over HTTPS,Site loads cleanly without 403/404 errors; all 9 gallery photos render properly,Pass
